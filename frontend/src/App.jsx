@@ -8,6 +8,8 @@ const _style = document.createElement("style");
 _style.textContent = "@keyframes spin { to { transform: rotate(360deg); } }";
 document.head.appendChild(_style);
 
+const API = import.meta.env.VITE_API_URL || "";
+
 export default function App() {
   const [loading, setLoading] = useState(false);
   const [exporting, setExporting] = useState(false);
@@ -27,7 +29,7 @@ export default function App() {
     form.append("file", file);
 
     try {
-      const res = await fetch("/upload", { method: "POST", body: form });
+      const res = await fetch(`${API}/upload`, { method: "POST", body: form });
       const json = await res.json();
       if (!res.ok) throw new Error(json.detail || "Upload failed.");
       setResult(json);
@@ -49,10 +51,11 @@ export default function App() {
     setExporting(true);
     setError("");
     try {
-      const res = await fetch("/export", {
+      const res = await fetch(`${API}/export`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ items: selected, meta: result.meta }),
+
       });
       if (!res.ok) {
         const j = await res.json().catch(() => ({}));

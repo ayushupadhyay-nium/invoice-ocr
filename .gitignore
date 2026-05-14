@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+
+# Test & scratch files
+test_*.py
+test_*.xlsx
+generate_*.py
+stripe_sample.pdf
+*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
